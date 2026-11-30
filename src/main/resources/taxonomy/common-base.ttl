@@ -112,6 +112,7 @@ common:manufacturer a rdf:Property ;
     rdfs:label "Manufacturer"@en, "Produsent"@no ;
     skos:altLabel "Vendor"@en ;
     schema:domainIncludes common:Model ;
+    schema:domainIncludes common:Resource ;
     rdfs:range common:Manufacturer .
 
 common:epd a rdf:Property ;
