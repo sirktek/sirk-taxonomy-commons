@@ -120,8 +120,8 @@ class CommonTaxonomyServiceTest {
         Set<String> propNames = resource.get().properties().stream()
                 .map(p -> p.name())
                 .collect(Collectors.toSet());
-        assertTrue(propNames.containsAll(List.of("unit", "resourceType")),
-                "Resource should declare unit/resourceType; got " + propNames);
+        assertTrue(propNames.containsAll(List.of("unit", "resourceType", "manufacturer")),
+                "Resource should declare unit/resourceType/manufacturer; got " + propNames);
     }
 
     @Test
@@ -292,7 +292,8 @@ class CommonTaxonomyServiceTest {
         assertEquals("Built year", year.getProperty(altLabel, "en").getString());
         assertEquals("Byggeår", year.getProperty(altLabel, "no").getString());
         assertNull(manufacturer.getProperty(RDFS.domain));
-        assertEquals(ns + "Model", manufacturer.getRequiredProperty(domainIncludes).getResource().getURI());
+        assertEquals(Set.of(ns + "Model", ns + "Resource"),
+                manufacturer.listProperties(domainIncludes).mapWith(st -> st.getResource().getURI()).toSet());
     }
 
     @Test
